@@ -35,5 +35,5 @@ set(LICENSE_FILE
   )
 
   set(APPLICATION_DISPLAY_NAME
-  "OpenLIFU (RC 1)"
+  "OpenLIFU (RC 2)"
   )
