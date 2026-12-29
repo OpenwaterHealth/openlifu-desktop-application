@@ -184,14 +184,12 @@ class HomeWidget(ScriptedLoadableModuleWidget, VTKObservationMixin):
         self.settingsUI.CustomStyleCheckBox.toggled.connect(self.toggleStyle)
         self.settingsAction.triggered.connect(self.raiseSettings)
 
-        # About dialog. The Help menu is hidden together with the Slicer interface, so
-        # without this the application version cannot be looked up in the default view.
-        self.aboutAction = self.CustomToolBar.addAction("About")
+        # Expose the existing About action when the Slicer menu bar is hidden.
+        self.aboutAction = slicer.util.findChild(
+            slicer.util.mainWindow(), "HelpAboutOpenLIFUAppAction"
+        )
         self.aboutAction.setToolTip("Show the application name and version")
-        self.aboutAction.triggered.connect(self.raiseAbout)
-
-    def raiseAbout(self, unused=False):
-        slicer.util.findChild(slicer.util.mainWindow(), "HelpAboutOpenLIFUAppAction").trigger()
+        self.CustomToolBar.addAction(self.aboutAction)
 
     def toggleStyle(self, visible):
         if visible:
